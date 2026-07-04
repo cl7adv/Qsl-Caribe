@@ -217,9 +217,12 @@
                             </div>
                         </div>
                         <div class="border-t pt-4"><label class="text-[11px] font-black text-slate-400 uppercase" data-i18n="label.bgpresets">8. Fondos Predefinidos</label>
+                            <!-- MEJORA: AÑADIDOS DOS NUEVOS BOTONES CON IMÁGENES LIGERAS DE PLAYA Y PALMERAS -->
                             <div class="grid grid-cols-2 gap-2">
-                                <button onclick="setBackground('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1650')" class="p-2 bg-slate-100 rounded-xl text-[8px] font-bold hover:bg-slate-200 transition">🐬 Delfines</button>
-                                <button onclick="setBackground('https://images.unsplash.com/photo-1507525425510-1e2d6b4a9a8c?w=1650')" class="p-2 bg-slate-100 rounded-xl text-[8px] font-bold hover:bg-slate-200 transition">🌅 Atardecer</button>
+                                <button onclick="setBackground('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=70&fm=webp')" class="p-2 bg-slate-100 rounded-xl text-[8px] font-bold hover:bg-slate-200 transition">🐬 Delfines</button>
+                                <button onclick="setBackground('https://images.unsplash.com/photo-1507525425510-1e2d6b4a9a8c?w=800&q=70&fm=webp')" class="p-2 bg-slate-100 rounded-xl text-[8px] font-bold hover:bg-slate-200 transition">🌅 Atardecer</button>
+                                <button onclick="setBackground('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=70&fm=webp')" class="p-2 bg-slate-100 rounded-xl text-[8px] font-bold hover:bg-slate-200 transition">🏝️ Playa</button>
+                                <button onclick="setBackground('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=800&q=70&fm=webp')" class="p-2 bg-slate-100 rounded-xl text-[8px] font-bold hover:bg-slate-200 transition">🌴 Palmeras</button>
                             </div>
                         </div>
                         <div class="border-t pt-4"><label class="flex items-center gap-2 text-[11px] font-black text-slate-400 uppercase"><input type="checkbox" id="postcard-frame-checkbox" onchange="togglePostcardFrame(this.checked)"> <span data-i18n="label.postcard">Marco tipo postal</span></label></div>
@@ -285,7 +288,7 @@
                         <div id="qsl-render-area" class="preview-content bg-fallback">
                             <div id="qsl-border"></div>
                             <div id="postcard-frame"></div>
-                            <img id="qsl-bg" src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1650" crossorigin="anonymous" onerror="this.style.display='none'; this.parentElement.classList.add('bg-fallback');" class="absolute inset-0 w-full h-full object-cover">
+                            <img id="qsl-bg" src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=70&fm=webp" crossorigin="anonymous" onerror="this.style.display='none'; this.parentElement.classList.add('bg-fallback');" class="absolute inset-0 w-full h-full object-cover">
                             <div id="user-logo-container" class="qsl-element" style="top:80px; left:80px; width:220px;"><img id="user-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Flag_of_Cuba.svg" crossorigin="anonymous" class="w-full drop-shadow-2xl" onerror="this.style.display='none'"></div>
                             <div id="watermark-el" class="qsl-element font-oswald text-[180px] leading-none uppercase font-black" style="top:80px; left:1070px; color:white; opacity:0.5; text-shadow:none;">CO2KK</div>
                             <div id="comment-el" class="qsl-element font-sans text-4xl italic font-bold max-w-[600px]" style="top:300px; left:80px; color:white; text-shadow:2px 2px 5px rgba(0,0,0,0.5);">Confirmando nuestro excelente contacto.</div>
@@ -317,7 +320,8 @@
             <p class="font-mono">✧ Diseño profesional por <span class="font-bold text-blue-500">CM7ADV - Alfred</span> ✧ v5.4 - ADIF auto ✧</p>
             <div class="flex items-center gap-3">
                 <a href="https://info.flagcounter.com/8mkb" target="_blank" rel="noopener noreferrer">
-                    <img src="https://s05.flagcounter.com/count2/8mkb/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_50/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" border="0" class="h-5 w-auto">
+                    <!-- MEJORA: CONTADOR MÁS GRANDE (h-10 y height:40px) -->
+                    <img src="https://s05.flagcounter.com/count2/8mkb/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_50/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" border="0" class="h-10 w-auto" style="height:40px;">
                 </a>
                 <button onclick="document.getElementById('thanksModal').style.display='flex'" class="text-[10px] font-bold bg-amber-100 hover:bg-amber-200 text-amber-800 px-4 py-1 rounded-full transition-all flex items-center gap-1">
                     <i data-lucide="heart" class="w-3 h-3"></i> CO5ABC · LU6EGD · LU4AGR
@@ -1102,7 +1106,7 @@
             updateTableBgOpacity(0.95);
             document.getElementById('table-style-select').value='modern';
             updateTableStyle('modern');
-            setBackground('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1650');
+            setBackground('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=70&fm=webp');
             document.getElementById('postcard-frame-checkbox').checked=false; togglePostcardFrame(false);
             ['vis-logo','vis-watermark','vis-comment','vis-signature','vis-qr','vis-table'].forEach(id => { document.getElementById(id).checked=true; });
             toggleVisibility('user-logo-container',true); toggleVisibility('watermark-el',true); toggleVisibility('comment-el',true); toggleVisibility('signature-el',true); toggleVisibility('qr-element',true); toggleVisibility('table-overlay',true);
