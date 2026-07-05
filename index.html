@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -85,33 +86,6 @@
         .table-classic .header-row { background:#1e293b; border-radius:0; }
         .table-elegant { background:rgba(255,255,255,0.92); border:2px solid #b8860b; border-radius:20px; }
         .table-elegant .header-row { background:#b8860b; border-radius:20px 20px 0 0; }
-        /* Contador de visitas GRANDE */
-        .flag-counter {
-            height: 80px !important;
-            width: auto !important;
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-            border: 2px solid rgba(255,255,255,0.8);
-            transition: transform 0.2s;
-        }
-        .flag-counter:hover {
-            transform: scale(1.05);
-        }
-        .flag-counter-container {
-            background: white;
-            padding: 8px 14px 8px 8px;
-            border-radius: 60px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .flag-counter-label {
-            font-size: 14px;
-            font-weight: 800;
-            color: #1e293b;
-            letter-spacing: 0.5px;
-        }
     </style>
 </head>
 <body>
@@ -345,13 +319,10 @@
         <footer class="mt-8 text-right text-xs text-slate-400 border-t border-slate-200 pt-4 flex flex-col sm:flex-row justify-between items-center gap-2">
             <p class="font-mono">✧ Diseño profesional por <span class="font-bold text-blue-500">CM7ADV - Alfred</span> ✧ v5.4 - ADIF auto ✧</p>
             <div class="flex items-center gap-3">
-                <!-- CONTADOR DE VISITAS MEJORADO: GRANDE Y CON ESTILO -->
-                <div class="flag-counter-container">
-                    <span class="flag-counter-label">👁️ VISITAS</span>
-                    <a href="https://info.flagcounter.com/8mkb" target="_blank" rel="noopener noreferrer">
-                        <img src="https://s05.flagcounter.com/count2/8mkb/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_50/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" border="0" class="flag-counter">
-                    </a>
-                </div>
+                <a href="https://info.flagcounter.com/8mkb" target="_blank" rel="noopener noreferrer">
+                    <!-- MEJORA: CONTADOR AÚN MÁS GRANDE (h-20 y height:80px) -->
+                    <img src="https://s05.flagcounter.com/count2/8mkb/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_50/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" border="0" class="h-20 w-auto" style="height:80px;">
+                </a>
                 <button onclick="document.getElementById('thanksModal').style.display='flex'" class="text-[10px] font-bold bg-amber-100 hover:bg-amber-200 text-amber-800 px-4 py-1 rounded-full transition-all flex items-center gap-1">
                     <i data-lucide="heart" class="w-3 h-3"></i> CO5ABC · LU6EGD · LU4AGR
                 </button>
@@ -666,11 +637,14 @@
             applyTranslations(currentLang);
         })();
 
-        // ========== MAPA DE PREFIJOS ==========
+        // ========== MAPA DE PREFIJOS (ACTUALIZADO) ==========
         const prefixToCountry = {
-            'CT':'pt','CS':'pt','CQ':'pt','CR':'pt','CW':'pt','CU':'pt','CT3':'pt','CR4':'pt','CQ4':'pt','CT8':'pt','CQ8':'pt','CR8':'pt','CS8':'pt',
+            'CT':'pt','CS':'pt','CQ':'pt','CR':'pt','CW':'pt','CU':'az', // Azores
+            'CT3':'pt','CR4':'pt','CQ4':'pt','CT8':'pt','CQ8':'pt','CR8':'pt','CS8':'pt',
             'A':'us','AA':'us','AB':'us','AC':'us','AD':'us','AE':'us','AF':'us','AG':'us','AH':'us','AI':'us','AJ':'us','AK':'us','AL':'us','AM':'us','AN':'us','AO':'us','AP':'us','AQ':'us','AR':'us','AS':'us','AT':'us','AU':'us','AV':'us','AW':'us','AX':'us','AY':'us','AZ':'us',
-            'K':'us','W':'us','N':'us','KL':'us','KH':'us','KP':'us','NP':'us','WP':'us',
+            'K':'us','W':'us','N':'us','KL':'us','KH':'us',
+            'KP4':'pr','WP4':'pr','NP4':'pr', // Puerto Rico
+            'KP':'us','NP':'us','WP':'us',
             'CM':'cu','CO':'cu','CL':'cu','T4':'cu',
             'CX':'uy','CW':'uy','CV':'uy',
             'YB':'id','YC':'id','YD':'id','YE':'id','YF':'id','YG':'id','YH':'id','YI':'id','YJ':'id','YK':'id','YL':'id','YM':'id','YN':'id','YO':'id','YP':'id','YQ':'id','YR':'id','YS':'id','YT':'id','YU':'id','YV':'id','YW':'id','YX':'id','YY':'id','YZ':'id',
@@ -699,7 +673,27 @@
             'YO':'ro','LZ':'bg','9A':'hr','S5':'si','YU':'rs','Z3':'mk','E7':'ba','3A':'mc','HB':'ch','OE':'at','LX':'lu','PA':'nl'
         };
         function getCountryCode(call) { if(!call) return null; const u = call.toUpperCase().trim(); for(let l=4;l>=1;l--) { let p = u.substring(0,l); if(prefixToCountry[p]) return prefixToCountry[p]; } return null; }
-        function updateFlagImage(img, code) { if(!img) return; if(code) { const url=`https://flagcdn.com/w80/${code}.png`; img.crossOrigin='anonymous'; img.onload=()=>img.classList.remove('hidden'); img.onerror=()=>img.classList.add('hidden'); img.src=url; } else { img.classList.add('hidden'); img.src=''; } }
+        function updateFlagImage(img, code) {
+            if(!img) return;
+            let url;
+            if (code === 'az') {
+                // Bandera de las Azores
+                url = 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Flag_of_the_Azores.svg/80px-Flag_of_the_Azores.svg.png';
+            } else if (code === 'pr') {
+                // Bandera de Puerto Rico
+                url = 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Flag_of_Puerto_Rico.svg/80px-Flag_of_Puerto_Rico.svg.png';
+            } else if (code) {
+                url = `https://flagcdn.com/w80/${code}.png`;
+            } else {
+                img.classList.add('hidden');
+                img.src = '';
+                return;
+            }
+            img.crossOrigin = 'anonymous';
+            img.onload = () => img.classList.remove('hidden');
+            img.onerror = () => img.classList.add('hidden');
+            img.src = url;
+        }
 
         let allQsos = [], currentScale = 0.4, cancelBatch = false;
         const defaultPositions = { 'user-logo-container':{top:80,left:80}, 'table-overlay':{top:620,left:80}, 'qr-element':{top:810,left:1410}, 'watermark-el':{top:80,left:1070}, 'signature-el':{top:670,left:1350}, 'comment-el':{top:300,left:80} };
